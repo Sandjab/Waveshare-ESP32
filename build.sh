@@ -200,6 +200,15 @@ for p in "${PROJECTS[@]}"; do
     fi
 done
 
+# --- One project at a time when writing to the board (revue du 2026-12-06) ---
+# Without a project name the default is every project of the device: flashing them in turn would leave only the
+# last one on the board, after minutes of useless writes.
+if { [ "$UPLOAD" = "1" ] || [ "$FLASH" = "1" ]; } && [ ${#PROJECTS[@]} -gt 1 ]; then
+    printf "%s--upload/--flash write one project at a time. Name it: ./build.sh %s <project> --upload%s\n" \
+        "$RED" "$DEVICE" "$RESET" >&2
+    exit 1
+fi
+
 # --- Resolve port if needed ---
 if [ "$UPLOAD" = "1" ] || [ "$FLASH" = "1" ] || [ "$MONITOR" = "1" ]; then
     if [ -z "$PORT" ]; then
@@ -226,12 +235,23 @@ if [ "$NO_DEVICE_CHECK" = "0" ] && { [ "$UPLOAD" = "1" ] || [ "$FLASH" = "1" ]; 
             printf "%sAborted. Use --no-device-check to override.%s\n" "$RED" "$RESET" >&2
             exit 1
         fi
+        # Reading the MAC resets the board; on native USB (303A:1001) the port vanishes for a moment. --flash runs
+        # esptool right away and failed with "Device not configured" every time (essai du 2026-12-06) — wait for it.
+        sleep 1
+        for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+            [ -e "$PORT" ] && break
+            sleep 0.25
+        done
     fi
 fi
 
 # --- Build loop ---
 PYTHON_BIN="$HOME/.platformio/penv/bin/python"
 ESPTOOL="$HOME/.platformio/packages/tool-esptoolpy/esptool.py"
+# Written at 0xe000 by every Arduino upload (framework tools/platformio-build.py, FLASH_EXTRA_IMAGES); all projects
+# here are Arduino. Without it, --flash left otadata as it was: a board on ota_1 (e.g. after a factory restore) kept
+# booting the old app (revue du 2026-12-06).
+BOOT_APP0="$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin"
 
 printf "\n%s[%s]%s\n" "$CYAN" "$DEVICE" "$RESET"
 for proj in "${PROJECTS[@]}"; do
@@ -244,12 +264,18 @@ for proj in "${PROJECTS[@]}"; do
             echo "No firmware found for $proj — build first." >&2
             exit 1
         fi
+        if [ ! -f "$BOOT_APP0" ]; then
+            echo "boot_app0.bin not found ($BOOT_APP0) — build the project once with PlatformIO." >&2
+            exit 1
+        fi
         echo "Flashing (no rebuild)..."
         bootloader="$dir/.pio/build/esp32s3/bootloader.bin"
         partitions="$dir/.pio/build/esp32s3/partitions.bin"
+        # Same images and offsets as `pio run -t upload` (`-t nobuild` cannot replace this call: with this platform
+        # it drops the extra images and the app offset, essai du 2026-12-06).
         run_upload "$PYTHON_BIN" "$ESPTOOL" \
             --chip esp32s3 --port "$PORT" --baud 921600 \
-            write_flash 0x0000 "$bootloader" 0x8000 "$partitions" 0x10000 "$bin"
+            write_flash 0x0000 "$bootloader" 0x8000 "$partitions" 0xe000 "$BOOT_APP0" 0x10000 "$bin"
     else
         if [ "$CLEAN" = "1" ]; then
             echo "Cleaning..."

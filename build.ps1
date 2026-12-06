@@ -132,6 +132,13 @@ foreach ($p in $Projects) {
     }
 }
 
+# One project at a time when writing to the board (revue du 2026-12-06) : without a project name the default is
+# every project of the device, and flashing them in turn would leave only the last one on the board.
+if (($Upload -or $Flash) -and @($Projects).Count -gt 1) {
+    Write-Host "-Upload/-Flash write one project at a time. Name it: .\build.ps1 $Device <project> -Upload" -ForegroundColor Red
+    exit 1
+}
+
 # Auto-detect port
 if (($Upload -or $Flash -or $Monitor) -and -not $Port) {
     Write-Host 'Detecting ESP32-S3 port (VID:303A PID:1001)...' -ForegroundColor Cyan
@@ -157,6 +164,9 @@ if (-not $NoDeviceCheck -and ($Upload -or $Flash)) {
             Write-Host "Aborted. Use -NoDeviceCheck to override." -ForegroundColor Red
             exit 1
         }
+        # Reading the MAC resets the board; on native USB (303A:1001) the port vanishes for a moment and -Flash, which
+        # runs esptool right away, lost it on macOS (essai du 2026-12-06, build.sh) — give it time to come back.
+        Start-Sleep -Seconds 2
     }
 }
 
@@ -172,6 +182,14 @@ foreach ($proj in $Projects) {
         if (-not (Test-Path $bin)) {
             Write-Error "No firmware found for $proj - build first"
         }
+        # boot_app0 is written at 0xe000 by every Arduino upload (framework tools/platformio-build.py,
+        # FLASH_EXTRA_IMAGES); all projects here are Arduino. Without it, -Flash left otadata as it was: a board on
+        # ota_1 (e.g. after a factory restore) kept booting the old app (revue du 2026-12-06). `-t nobuild` cannot
+        # replace this call: with this platform it drops the extra images and the app offset.
+        $bootApp0 = Join-Path $env:USERPROFILE '.platformio\packages\framework-arduinoespressif32\tools\partitions\boot_app0.bin'
+        if (-not (Test-Path $bootApp0)) {
+            Write-Error "boot_app0.bin not found ($bootApp0) - build the project once with PlatformIO"
+        }
         Write-Host 'Flashing (no rebuild)...'
         $python = Join-Path $env:USERPROFILE '.platformio\penv\Scripts\python.exe'
         $esptoolPkg = Join-Path $env:USERPROFILE '.platformio\packages\tool-esptoolpy'
@@ -180,7 +198,7 @@ foreach ($proj in $Projects) {
         $esptoolArgs = @(
             (Join-Path $esptoolPkg 'esptool.py'),
             '--chip', 'esp32s3', '--port', $Port, '--baud', '921600',
-            'write_flash', '0x0000', $bootloader, '0x8000', $partitions, '0x10000', $bin
+            'write_flash', '0x0000', $bootloader, '0x8000', $partitions, '0xe000', $bootApp0, '0x10000', $bin
         )
         Invoke-Upload -Exe $python -Arguments $esptoolArgs
     }
