@@ -20,6 +20,9 @@ Variante très proche du [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](https://www.wav
 | [Basic_LVGL_Meter](projects/Basic_LVGL_Meter/) | Cadran type compteur de vitesse 0-100 pilote par encoder | Display QSPI, LVGL `lv_meter`, encoder |
 | [Hue_Encoder](projects/Hue_Encoder/) | Roue de teintes HSV avec hex live ; tap pour toggle haptics | Display + LVGL, encoder, **DRV2605 haptics**, **CST816 touch** (port du Knob) |
 | [Basic_Audio_Multiviz](projects/Basic_Audio_Multiviz/) | 12 visualisations audio cyclées à la molette (esprit Winamp AVS) : spectrum radial, oscillo, bars, peak meter, lissajous, tunnel, beat bloom, starfield, geiss stripes, g-wave, kaléidoscope, matrix rain. OSD + tick haptique sur switch. | Mic PDM + FFT + 13 bandes log, display + LVGL, anneau 13 LEDs, encoder, DRV2605 haptics |
+| [Basic_Audio_Visualizer](projects/Basic_Audio_Visualizer/) | Visualizer mic-réactif : FFT 512 points à 16 kHz, 13 bandes log, 13 barres radiales sur l'écran et une LED par bande | Mic PDM, display + LVGL, anneau 13 LEDs |
+| [Basic_WiFi_Telemetry](projects/Basic_WiFi_Telemetry/) | Serveur REST (`POST /telemetry`) ; affiche les champs de télémétrie poussés depuis le Mac | Display + LVGL, WiFi STA |
+| [Rich_Audio](projects/Rich_Audio/) | Banc d'essai de sons : catégories au swipe, lecture au tap, volume maître à l'encodeur | Display + LVGL, CST816 touch, I2S → PCM5100A, encoder |
 | [Rich_Telemetry](projects/Rich_Telemetry/) | Dashboard config-driven (JSON) multi-pages : anneaux concentriques countdown, labels, readouts, barres ; anneau LED + son ; navigation encoder / swipe lateral / REST ; layout persiste en LittleFS | Display + LVGL, anneau 13 LEDs, WiFi STA, encoder, CST816 touch |
 
 ## Structure
@@ -37,11 +40,16 @@ devices/guition_knob/
 │   ├── Basic_Audio_Speak/
 │   ├── Basic_LVGL_Meter/
 │   ├── Basic_Audio_Multiviz/
+│   ├── Basic_Audio_Visualizer/
+│   ├── Basic_WiFi_Telemetry/
+│   ├── Hue_Encoder/
+│   ├── Rich_Audio/
 │   └── Rich_Telemetry/
 └── docs/
     ├── datasheets/                  # ST77916 INI, PCM5100A, ESP32-S3R8
     ├── demo-code/                   # Demo Guition (Arduino + ESP-IDF, dont led_strip)
     ├── dimensions/                  # Cotes mécaniques
+    ├── images/                      # JC3636K718.png
     ├── instructions/                # PDFs utilisation
     └── schematics/                  # Schémas (PDF)
 ```

@@ -17,6 +17,7 @@ devices/knob/
 │   ├── knob_display.h               # One-liner display init (header-only)
 │   ├── knob_lvgl.h                  # One-liner LVGL init (header-only, calls display_init)
 │   ├── bidi_switch_knob.h/.c        # Encoder driver (timer-polled, debounced)
+├── firmware/                        # Factory firmware archive (restore procedure in firmware/README.md)
 ├── projects/
 │   ├── Basic_Blink/                 # Ecran clignotant (raw display)
 │   ├── Basic_Encoder/               # Compteur rotatif ±9999 (LVGL + encoder)
@@ -60,6 +61,6 @@ The demo code uses LVGL v8.3.11. For up-to-date docs, use Context7:
 - **GPIO 0 dual role.** It serves as both BOOT strap pin and audio mux control (HIGH = S3 controls PCM5100A DAC).
 - **Dual-MCU + USB-C orientation = 2 visible MACs.** The board carries an ESP32-S3 (main, our firmware target) AND a secondary ESP32-U4WDH. The single USB-C jack is wired so each cable orientation routes D+/D- to a different USB chip : one side exposes the S3 over native USB-CDC (`cu.usbmodem*`, VID:303A PID:1001) — this is what we flash ; the other side exposes the secondary ESP32 over a CH340 UART bridge (`cu.usbserial-*`, VID:1A86 PID:7523). Each MCU has its own MAC. If a `--upload` fails with *"This chip is ESP32 not ESP32-S3"*, flip the USB-C cable and retry.
 
-## Next steps
+## Factory firmware
 
 Factory firmware (Waveshare demo archive, version 1.2 dual-MCU) is archived in [`firmware/`](firmware/) with the restore procedure documented in [`firmware/README.md`](firmware/README.md).

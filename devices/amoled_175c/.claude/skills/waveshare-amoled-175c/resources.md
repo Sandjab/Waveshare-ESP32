@@ -22,7 +22,7 @@ In `waveshareteam/ESP32-S3-Touch-AMOLED-1.75C/examples/Arduino-v3.3.5/examples/`
 | `03_LVGL_AXP2101_ADC_Data` | AXP2101 over I2C, LVGL display |
 | `04_LVGL_QMI8658_ui` | QMI8658 IMU readings + LVGL |
 | `05_LVGL_Widgets` | Full LVGL example (with full I2C device scan / init) |
-| `06_ES7210` | Mic-array AEC capture |
+| `06_ES7210` | Mic-array capture (ES7210 ADC) |
 | `07_ES8311` | Playback codec |
 
 In `waveshareteam/ESP32-S3-Touch-AMOLED-1.75C/examples/ESP-IDF-v5.5/`:
@@ -61,7 +61,7 @@ Two AMOLED devices now in this monorepo :
 | Display IC | CO5300 | SH8601 |
 | Resolution | 466×466 round | 368×448 rectangular |
 | Touch IC | CST9217 | FT3168 |
-| Audio | ES8311 + **ES7210 AEC** + speaker | ES8311 + speaker |
+| Audio | ES8311 + **ES7210 mic ADC** + speaker | ES8311 + speaker |
 | Microphones | Dual array | Single |
 | I/O expander | None | XCA9554 |
 | SD card | No | SDMMC 1-wire |

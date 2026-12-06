@@ -252,7 +252,7 @@ This is the main audio-chain difference from the Guition JC3636K718, which adds 
 ### Guition JC3636W518 vs Waveshare
 
 The Guition JC3636W518 is a similar device based on the same display/MCU but with **different pin assignments**:
-- Guition touch I2C: GPIO 7/8 (vs Waveshare GPIO 11/12)
+- Guition JC3636W518 touch I2C: GPIO 7/8 (vs Waveshare GPIO 11/12). Not the K718 in this repo (`devices/guition_knob`): K718 uses SDA 9 / SCL 10, INT 7, RST 8
 - Other pins may differ
 
 Do NOT use Guition pinouts for this Waveshare board. Always verify which board the code/config targets.

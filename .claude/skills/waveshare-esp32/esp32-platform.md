@@ -69,13 +69,14 @@ If needed, create `boards/waveshare_knob.json`:
 
 ### Partition Schemes
 
-Common partition layouts for 16MB flash:
+Layouts shipped with Arduino-ESP32 (read from `framework-arduinoespressif32/tools/partitions/*.csv`, 2026-12-06).
+All of them are OTA tables (`otadata` at 0xe000, two app slots) and end with a 64 KB coredump:
 
-| Scheme | App | SPIFFS/LittleFS | OTA |
-|---|---|---|---|
-| `default_16MB.csv` | 6.5MB | 6.5MB | No |
-| `app3M_fat9M_16MB.csv` | 3MB | 9MB FAT | No |
-| Custom OTA | 2x 4MB | 4MB | Yes |
+| Scheme | Flash | App (each of 2 slots) | Data | Used by |
+|---|---|---|---|---|
+| `default_16MB.csv` | 16 MB | 6.25 MB | SPIFFS 3.4 MB | most 16 MB projects |
+| `app3M_fat9M_16MB.csv` | 16 MB | 3 MB | FAT 9.9 MB | |
+| `large_littlefs_32MB.csv` | 32 MB | 4.5 MB | SPIFFS/LittleFS 22.9 MB | AMOLED 2.06 (there is no `default_32MB.csv`) |
 
 ## Toolchain
 
@@ -85,10 +86,18 @@ Common partition layouts for 16MB flash:
 # Erase flash completely
 esptool.py --chip esp32s3 erase_flash
 
-# Flash firmware manually
-esptool.py --chip esp32s3 --port COM3 --baud 921600 \
-    write_flash -z 0x0 firmware.bin
+# Flash a PlatformIO build manually (same images and offsets as `pio run -t upload`;
+# `./build.sh <device> <project> --flash` does exactly this, with the device identity check).
+# firmware.bin goes at 0x10000 — writing it at 0x0 would overwrite the bootloader.
+B=.pio/build/esp32s3
+esptool.py --chip esp32s3 --port COM3 --baud 921600 write_flash \
+    0x0 $B/bootloader.bin 0x8000 $B/partitions.bin \
+    0xe000 ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin \
+    0x10000 $B/firmware.bin
 ```
+
+Factory images archived in `devices/<name>/firmware/` are *merged* images: those, and only those, go at `0x0`
+(see each `firmware/README.md`).
 
 ### Serial Monitor
 

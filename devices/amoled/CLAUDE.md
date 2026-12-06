@@ -11,11 +11,11 @@ For hardware details, pinout, GPIO table, framework setup, and flash commands, i
 ```
 devices/amoled/
 ├── .claude/skills/waveshare-amoled/   # Device skill (3 files — SKILL.md is entry point)
-├── lib/amoled_hw/                     # Device-specific lib (pins)
-├── projects/                          # PlatformIO projects (empty — to be created)
+├── lib/amoled_hw/                     # Device-specific lib (pins, SH8601 init table, display init helper)
+├── projects/                          # PlatformIO projects (Basic_Blink)
 ├── docs/
 │   ├── demo-code/                     # Waveshare demo code (Arduino 16 examples + ESP-IDF 6 examples)
-│   ├── schematics/                    # Schematic extracts
+│   ├── datasheets/                    # Datasheets
 │   └── product.pdf                    # Product datasheet
 ```
 
@@ -35,6 +35,6 @@ Shared code lives in `../../shared/lib/` (QSPI driver `esp_lcd_sh8601`).
 - **PA enable** — GPIO 46 must be set HIGH to enable the speaker amplifier for audio output.
 - **Single-MCU, USB-C orientation indifferent.** Unlike the Waveshare Knob (dual-MCU, see [`../knob/CLAUDE.md`](../knob/CLAUDE.md)), this board exposes the same ESP32-S3 on both USB-C orientations. Same MAC, same port, native USB-CDC (`cu.usbmodem*`, VID:303A PID:1001). Confirmed 2026-05-17.
 
-## Next steps
+## Factory firmware
 
 Factory firmware (Waveshare `FactoryXiaozhi_250805`, ~16 MB) is archived in [`firmware/`](firmware/) with the restore procedure documented in [`firmware/README.md`](firmware/README.md). Merged image @ `0x0` validated 2026-05-17.

@@ -21,4 +21,4 @@ The shared `esp_lcd_sh8601` driver from `shared/lib/qspi_panel/` is reused as a 
 - **Different pins** : LCD CLK 11 (not 38), LCD RST 8 (not 2), touch RST 9 / INT 38, I2S BCK 41 / DI 42 / DO 40.
 - **Touch IC** : FT3168 (as on the AMOLED 1.8), not CST9217.
 - **SD card** (SDMMC 1-bit) and **PCF85063 RTC** present; neither exists on the 1.75C.
-- **32 MB flash** (the 1.75C has 16 MB).
+- **32 MB flash**, measured with `esptool flash_id` (the 1.75C docs say 16 MB, unmeasured; its factory image is 32 MB).

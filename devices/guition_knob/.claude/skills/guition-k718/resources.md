@@ -51,12 +51,12 @@ Three devices in this monorepo carry the **same ST77916 driver** but are otherwi
 | Aspect | Guition JC3636K718 (this) | Waveshare ESP32-S3-Knob-Touch-LCD-1.8 | Guition JC3636K518 / W518 (other knobs) |
 |---|---|---|---|
 | LCD CLK / CS | 11 / 12 | 13 / 14 | different again |
-| Encoder A / B | 2 / 1 | 8 / 7 | different |
+| Encoder A / B | 1 / 2 (driver convention; swapped vs vendor silkscreen 2 / 1) | 8 / 7 | different |
 | I2C SDA / SCL | 9 / 10 | 11 / 12 | different |
 | Touch INT / RST | 7 / 8 | 9 / 10 | different |
 | SD CMD / CLK / D0–D3 | 38 / 39 / 40-41-48-47 | 3 / 4 / 5-6-42-2 | different |
 | Audio mux (BOOT vs DAC select) | GPIO 0 = **WS2812 data** | GPIO 0 = audio mux (S3 vs ESP32) | varies |
-| Haptics (DRV2605) | absent | present | depends on model |
+| Haptics (DRV2605) | present (I2C 0x5A, shared bus) | present | depends on model |
 | **RGB ring** | **present, 13 LEDs on GPIO 0** | absent | depends on model |
 | Architecture | Single MCU | Dual MCU (S3 + ESP32) | varies |
 

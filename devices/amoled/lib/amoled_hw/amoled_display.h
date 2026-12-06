@@ -21,10 +21,10 @@
 //     the equivalent job via the expander.
 //   - No PWM backlight (AMOLED is self-emitting). Brightness is set
 //     via SH8601 command 0x51 (Write Display Brightness, 0..255).
-//   - No custom init command table: the shared esp_lcd_sh8601 driver
-//     already carries a `vendor_specific_init_default` for the real
-//     SH8601 part (the ST77916 boards override it; we use the
-//     default here by leaving vendor_config = nullptr).
+//   - Custom init command table: `lcd_init_cmds` from amoled_lcd_init.h is
+//     passed through vendor_config (see step 3 below). It must include
+//     SLPOUT: the shared driver's vendor_specific_init_default omits it
+//     and would leave the panel asleep.
 
 // Toggle XCA9554 P0..P2 + P6 LOW then HIGH to release the AMOLED panel's
 // reset / power-enable lines. Registers per the TCA9554 / XCA9554 datasheet:

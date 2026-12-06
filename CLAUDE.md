@@ -18,7 +18,7 @@ Monorepo for Waveshare ESP32-S3 devices — shared platform, per-device projects
 ```
 Waveshare/
 ├── .claude/skills/waveshare-esp32/   # Common ESP32-S3 platform skill
-├── shared/lib/qspi_panel/           # QSPI display driver (used by both devices)
+├── shared/lib/qspi_panel/           # QSPI display host (used by every QSPI display device; not the ePaper)
 ├── devices/
 │   ├── knob/                         # Waveshare Knob (projects, lib, docs, firmware, skills)
 │   ├── amoled/                       # Waveshare AMOLED 1.8 (projects, lib, docs, firmware, skills)

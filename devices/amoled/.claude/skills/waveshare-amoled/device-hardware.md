@@ -81,7 +81,7 @@ Unlike the Knob (dual-MCU), this device uses a single ESP32-S3 with rich periphe
 | CMD | 1 | Command |
 | D0 | 3 | Data line 0 |
 
-> **1-wire mode only** (not 4-wire like the Knob). SD power is controlled via XCA9554 expander pin 7.
+> **1-wire mode only** (not 4-wire like the Knob). SD power is probably controlled via XCA9554 expander pin 7 (set as output HIGH by vendor demo `14_LVGL_SD_Test`; not checked against the schematic).
 
 ### I2C Bus (shared)
 
@@ -139,9 +139,10 @@ All I2C peripherals share GPIO 15 (SDA) / GPIO 14 (SCL):
 | P0 | Output | LCD control |
 | P1 | Output | LCD control |
 | P2 | Output | LCD control |
+| P6 | Output | Driven LOW then HIGH with P0..P2 by `amoled_display.h` and by vendor demo `13_LVGL_Widgets`; function not documented in this repo |
 | P4 | Input | Backlight / display status |
 | P5 | Input | PMU interrupt (AXP2101) |
-| P7 | Output | SD card power control |
+| P7 | Input after `amoled_display.h` (`0xB8` leaves it as input) | Vendor demo `14_LVGL_SD_Test` sets it as output and HIGH before the SD test, hence "SD card power control" — not checked against the schematic. An SD project must configure P7 itself |
 
 ---
 

@@ -25,7 +25,7 @@ devices/amoled_206/
 
 - **Same display IC as the 1.75C, different everything else** : 410×502 rectangular, 22-column RAM offset (not 6), LCD CLK on GPIO 11 and RST on GPIO 8, own touch reset (GPIO 9). Never reuse `amoled_175c_*` headers.
 - **Touch is an FT3168** (like the AMOLED 1.8), not the 1.75C's CST9217. The vendor BSP uses the `esp_lcd_touch_ft5x06` driver.
-- **Audio I2S is shared** between ES8311 (playback, DOUT GPIO 40, standard I2S) and ES7210 (microphones, DIN GPIO 42, **TDM 4 slots**). MCK 16 / BCK 41 / WS 45 are common. Vendor slot names : `MIC1_FL`, `MIC2_FR`, `MIC3_RE`, `MIC4_NA` — slot 3 is probably the speaker echo reference (XiaoZhi port sets `AUDIO_INPUT_REFERENCE true`), not verified.
+- **Audio I2S is shared** between ES8311 (playback, DOUT GPIO 40, standard I2S) and ES7210 (microphones, DIN GPIO 42, **TDM 4 slots**). MCK 16 / BCK 41 / WS 45 are common. Vendor slot names : `MIC1_FL`, `MIC2_FR`, `MIC3_RE`, `MIC4_NA`. Read through `esp_codec_dev` (4 channels), **channel 1 is an electrical speaker reference, channels 0 and 2 are the microphones, channel 3 is empty** (measured 2026-12-06, details in the skill's device-hardware.md).
 - **32 MB flash** : use a 32 MB partition table (`large_littlefs_32MB.csv` from Arduino-ESP32; there is no `default_32MB.csv`).
 - **Vendor init leaves the panel black** (`0x51 = 0x00`) until `bsp_display_brightness_set()`; our init table sets `0xD0` directly.
 - **Single-MCU**, native USB-Serial/JTAG (`cu.usbmodem*`, VID:303A PID:1001). After a reset the port disappears for a moment : an esptool call right after another one may fail with `Device not configured` — wait for the port, then retry (seen 2026-12-06).

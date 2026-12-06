@@ -2,7 +2,7 @@
 
 // Guition JC3636K718 — pin map (cf. docs/demo-code/Demo_idf/demo/main/device/pinconfig.h).
 // Notes :
-//  - Encoder, LCD, audio I2S, mic I2S, SDMMC sont sur GPIOs *totalement différents*
+//  - Encoder, LCD, audio I2S, mic PDM, SDMMC sont sur GPIOs *totalement différents*
 //    du Waveshare ESP32-S3-Knob-Touch-LCD-1.8. Même IC ST77916, autre pinout.
 //  - PIN_RGB_DATA est sur GPIO0, qui sert AUSSI de BOOT strap. Le WS2812 idle = low,
 //    donc tant qu'on n'envoie rien avant que le SoC ait booté, pas de conflit.
@@ -33,7 +33,7 @@
 #define PIN_ENC_A     1
 #define PIN_ENC_B     2
 
-// --- I2C (Touch CST816 — pas de DRV2605 sur ce board) ---
+// --- I2C (partagé : Touch CST816 + haptique DRV2605 à l'adresse 0x5A) ---
 #define PIN_I2C_SDA   9
 #define PIN_I2C_SCL   10
 #define PIN_TOUCH_INT 7
@@ -51,9 +51,9 @@
 #define PIN_I2S_BCK   3
 #define PIN_I2S_WS    45
 #define PIN_I2S_DO    42
-#define PIN_PA_MUTE   46    // low = mute
+#define PIN_PA_MUTE   46    // enable de l'ampli NS4150B (haut = allumé), pas un mute du DAC
 
-// --- Microphone I2S in ---
+// --- Microphone PDM in (SCK + DATA, sans WS ; I2S_NUM_0 obligatoire) ---
 #define PIN_MIC_SCK   5
 #define PIN_MIC_DATA  4
 

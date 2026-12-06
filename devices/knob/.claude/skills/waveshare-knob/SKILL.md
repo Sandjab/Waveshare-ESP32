@@ -21,7 +21,7 @@ description: Development reference for Waveshare ESP32-S3-Knob-Touch-LCD-1.8. Us
 | **Storage** | MicroSD (SDMMC 4-wire) |
 | **USB** | Type-C, CH445P switch (MCU select by plug orientation) |
 | **Power** | USB 5V / Li-ion 3.7V MX1.25 (800mAh optional), charger intégré |
-| **Framework** | PlatformIO (ESP-IDF + Arduino) |
+| **Framework** | PlatformIO, Arduino (pioarduino) — as in every `projects/*/platformio.ini` |
 
 ## GPIO Quick Reference (ESP32-S3)
 
@@ -38,15 +38,20 @@ description: Development reference for Waveshare ESP32-S3-Knob-Touch-LCD-1.8. Us
 | Battery ADC | GPIO 1 (ADC1_CH0) | ADC (divider 1:1) |
 | Audio mux / BOOT | GPIO 0 | HIGH=S3 controls DAC |
 
-## Flash (PlatformIO)
+## Flash (from monorepo root)
 
 ```bash
-# Build + upload via USB
-pio run -t upload
-
-# Monitor serial
-pio device monitor -b 115200
+./build.sh knob <ProjectName>            # build (macOS / Linux)
+./build.sh knob <ProjectName> --upload   # + flash (checks the board identity first)
+./build.sh knob <ProjectName> --upload --monitor
 ```
+
+```powershell
+.\build.ps1 knob <ProjectName>           # Windows
+.\build.ps1 knob <ProjectName> -Upload -Monitor
+```
+
+> Use `build.sh` / `build.ps1` rather than a bare `pio run -t upload`: the script runs the MAC ↔ device check (`devices.local.yaml`) and refuses to flash the wrong board (`--no-device-check` to skip).
 
 ## Progressive Disclosure Index
 

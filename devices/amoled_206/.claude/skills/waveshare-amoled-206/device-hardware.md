@@ -74,7 +74,9 @@ The vendor BSP drives it with `esp_lcd_touch_ft5x06`.
 | DIN | 42 | Microphones in (ES7210, **TDM 4 slots**) |
 | PA enable | 46 | HIGH = speaker amp ON |
 
-ES7210 slots per the vendor BSP masks : `MIC1_FL`, `MIC2_FR`, `MIC3_RE`, `MIC4_NA`; the connected mask is MIC1 | MIC2 | MIC3. The XiaoZhi port for this board sets `AUDIO_INPUT_REFERENCE true` and `CONFIG_USE_DEVICE_AEC=y`, which suggests slot 3 carries the speaker signal back as an echo-cancellation reference. **Not verified on our unit.**
+ES7210 slots per the vendor BSP masks : `MIC1_FL`, `MIC2_FR`, `MIC3_RE`, `MIC4_NA`; the connected mask is MIC1 | MIC2 | MIC3. The XiaoZhi port for this board sets `AUDIO_INPUT_REFERENCE true` and `CONFIG_USE_DEVICE_AEC=y`.
+
+**Measured 2026-12-06 on `amoled206`** (throwaway test: 2 s of pseudo-random noise played through the ES8311 while recording the 4 TDM channels from `esp_codec_dev` at 16 kHz, `channel = 4`, `channel_mask = 0`, ES7210 with MIC1–MIC4 selected, input gain 24 dB, output volume 60; once with the speaker amp off (GPIO 46 low), once on) : **channel 1 is an electrical reference of the speaker signal** — present and identical with the amp off or on (−40.5 dBFS, normalised correlation −0.59, i.e. inverted); **channels 0 and 2 are the two microphones** (noise floor −68 dBFS amp off, −20 dBFS amp on, 3–4 samples = 0.2 ms behind the reference); **channel 3 is empty** (−92 dBFS). This matches XiaoZhi reading channels 0 (mic) + 1 (reference). Software echo cancellation (ESP-SR AFE) is therefore possible in principle — not tried yet. The channel order is `esp_codec_dev`'s, not the vendor `MIC*` mask order.
 
 ### SD card (SDMMC 1-bit)
 
@@ -125,7 +127,7 @@ All I2C peripherals on SDA:15 / SCL:14 — typical addresses, to confirm at firs
 | I/O expander | None | None | XCA9554 |
 | SD card | SDMMC 1-bit | None | SDMMC 1-wire |
 | RTC | PCF85063 | — | PCF85063 |
-| Flash | **32 MB** | 16 MB | 16 MB |
+| Flash | **32 MB** (measured) | 16 MB per its docs, unverified (its factory image is 32 MB) | 16 MB |
 | LCD RST | GPIO 8 | GPIO 2 (shared with touch) | Via XCA9554 |
 
 ---

@@ -20,7 +20,7 @@ description: Development reference for Waveshare ESP32-S3-Touch-AMOLED-1.8. Use 
 | **I/O Expander** | XCA9554 (TCA9554), I2C (0x20) — LCD ctrl, PMU INT, SD power |
 | **Storage** | MicroSD (SDMMC 1-wire) |
 | **USB** | Type-C, native USB CDC |
-| **Framework** | PlatformIO (ESP-IDF + Arduino) |
+| **Framework** | PlatformIO, Arduino (pioarduino) — as in every `projects/*/platformio.ini` |
 
 ## GPIO Quick Reference (ESP32-S3)
 
@@ -36,15 +36,20 @@ description: Development reference for Waveshare ESP32-S3-Touch-AMOLED-1.8. Use 
 | PCF85063 RTC | via I2C (0x51) | Real-time clock |
 | XCA9554 expander | via I2C (0x20) | LCD ctrl, SD power, PMU INT |
 
-## Flash (PlatformIO)
+## Flash (from monorepo root)
 
 ```bash
-# Build + upload via USB
-pio run -t upload
-
-# Monitor serial
-pio device monitor -b 115200
+./build.sh amoled <ProjectName>            # build (macOS / Linux)
+./build.sh amoled <ProjectName> --upload   # + flash (checks the board identity first)
+./build.sh amoled <ProjectName> --upload --monitor
 ```
+
+```powershell
+.\build.ps1 amoled <ProjectName>           # Windows
+.\build.ps1 amoled <ProjectName> -Upload -Monitor
+```
+
+> Use `build.sh` / `build.ps1` rather than a bare `pio run -t upload`: the script runs the MAC ↔ device check (`devices.local.yaml`) and refuses to flash the wrong board (`--no-device-check` to skip).
 
 ## Progressive Disclosure Index
 

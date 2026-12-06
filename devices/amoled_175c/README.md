@@ -2,7 +2,7 @@
 
 <img src="docs/images/ESP32-S3-Touch-AMOLED-1.75C.png" width="200" alt="ESP32-S3-Touch-AMOLED-1.75C">
 
-Dev repo pour le [Waveshare ESP32-S3-Touch-AMOLED-1.75C](https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.75C) — montre ronde 466×466 (CO5300 QSPI), touch, audio (ES8311 + ES7210 AEC), PMIC AXP2101, IMU, dual-microphone array, speaker onboard.
+Dev repo pour le [Waveshare ESP32-S3-Touch-AMOLED-1.75C](https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.75C) — montre ronde 466×466 (CO5300 QSPI), touch, audio (ES8311 + ES7210 ADC micro 4 voies), PMIC AXP2101, IMU, dual-microphone array, speaker onboard.
 
 ## Projets
 
@@ -17,8 +17,8 @@ D'autres exemples de référence vendor sont sur GitHub : [waveshareteam/ESP32-S
 ```
 devices/amoled_175c/
 ├── lib/
-│   └── amoled_175c_hw/             # Lib device-specific (pins ; display init à venir)
-├── projects/                        # PlatformIO projects (à venir)
+│   └── amoled_175c_hw/             # Lib device-specific (pins, init CO5300, helper d'init écran)
+├── projects/                        # PlatformIO projects (Basic_Blink)
 ├── firmware/                        # Factory firmware archive
 └── docs/
     ├── schematics/                  # PDF vendor
@@ -28,7 +28,7 @@ devices/amoled_175c/
 
 ## Build et flash
 
-> Le premier projet n'existe pas encore. Une fois créé :
+> Exemple avec `Basic_Blink` (seul projet à ce jour) :
 
 ```powershell
 # Windows
@@ -55,6 +55,6 @@ devices/amoled_175c/
 | CO5300 | AMOLED QSPI 466×466 | QSPI |
 | CST9217 | Touch capacitif | I2C (bus partagé) |
 | ES8311 | Codec audio playback | I2S + I2C |
-| ES7210 | AEC échantillonneur micro-array | I2S + I2C |
+| ES7210 | ADC micro 4 voies (micro-array) ; pas d'annulation d'écho matérielle | I2S + I2C |
 | AXP2101 | PMIC (batterie, charging, ADC) | I2C |
 | QMI8658 | IMU 6 axes (accel + gyro) | I2C |

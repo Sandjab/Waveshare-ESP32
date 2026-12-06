@@ -15,7 +15,7 @@ description: Development reference for Guition JC3636K718 (ESP32-S3, round 1.8" 
 | **Touch** | CST816 capacitive, I2C (0x15) on the shared SDA:9 / SCL:10 bus — exercised by `Hue_Encoder` |
 | **Haptics** | DRV2605 + LRA, I2C (0x5A) on the same shared bus — exercised by `Hue_Encoder` (Adafruit_DRV2605, INTTRIG mode, no GPIO enable/trig needed in practice) |
 | **Audio Out** | PCM5100APW DAC stereo → NS4150B mono Class-D amp → onboard speaker + 3.5 mm jack (auto-switch via jack detect) |
-| **Audio In** | I2S microphone (SCK:5, DATA:4) |
+| **Audio In** | PDM microphone (SCK:5, DATA:4, no WS) — PDM RX requires `I2S_NUM_0` |
 | **Encoder** | Rotary encoder, **bidi switch** (not quadrature — same driver as Waveshare Knob) |
 | **RGB ring** | 13× WS2812 GRB on GPIO 0 |
 | **Storage** | MicroSD (SDMMC 4-wire) |
@@ -28,10 +28,10 @@ description: Development reference for Guition JC3636K718 (ESP32-S3, round 1.8" 
 | Function | GPIOs | Notes |
 |---|---|---|
 | Display (ST77916) | CLK:11 CS:12 D0:13 D1:14 D2:15 D3:16 RST:17 TE:18 BL:21 | QSPI, TE exposed (unused), BL via LEDC PWM |
-| Touch (CST816) | SDA:9 SCL:10 INT:7 RST:8 | I2C, not wired in any project yet |
+| Touch (CST816) | SDA:9 SCL:10 INT:7 RST:8 | I2C, exercised by `Hue_Encoder` and `Rich_Telemetry` |
 | Rotary Encoder | A:1 B:2 | bidi_switch, timer-polled 3 ms — **swapped vs vendor silkscreen** to fix CW direction (see device-hardware.md) |
 | Audio I2S out | BCLK:3 WS:45 DOUT:42 PA:46 | PA HIGH = NS4150B amp on (not DAC mute) |
-| Microphone I2S | SCK:5 DATA:4 | I2S in |
+| Microphone PDM | SCK:5 DATA:4 | PDM in, `I2S_NUM_0` mandatory (I2S1 gives `ESP_ERR_INVALID_ARG`) |
 | SD Card (SDMMC 4-wire) | CMD:38 CLK:39 D0:40 D1:41 D2:48 D3:47 | |
 | Battery monitor | GPIO 6 | DAC pin used as ADC input |
 | **RGB ring** | **GPIO 0** | 13× WS2812 GRB — **also BOOT strap** |

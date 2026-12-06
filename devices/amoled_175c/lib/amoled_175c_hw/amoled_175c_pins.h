@@ -32,7 +32,7 @@
 #define PIN_TP_INT    11
 #define PIN_TP_RST    2     // see PIN_LCD_RST note
 
-// --- Audio I2S (shared by ES8311 playback codec + ES7210 mic-array AEC) ---
+// --- Audio I2S (shared by ES8311 playback codec + ES7210 mic-array ADC) ---
 #define PIN_I2S_MCK   16
 #define PIN_I2S_BCK   9
 #define PIN_I2S_WS    45    // LRCK

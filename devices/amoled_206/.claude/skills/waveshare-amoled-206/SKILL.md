@@ -14,7 +14,7 @@ description: Development reference for Waveshare ESP32-S3-Touch-AMOLED-2.06 (rec
 | **Display** | 2.06" rectangular AMOLED, **410×502**, **CO5300** QSPI, 22-column RAM offset |
 | **Touch** | **FT3168** capacitive, I2C (shared bus) |
 | **Audio Out** | ES8311 codec → on-board speaker (PA enable on GPIO 46) |
-| **Audio In** | Dual digital microphones via **ES7210** (4 TDM slots; slot 3 named `MIC3_RE` by the vendor) |
+| **Audio In** | Two microphones via **ES7210** (4 TDM channels : 0 and 2 = mics, **1 = electrical speaker reference**, 3 = empty — measured 2026-12-06) |
 | **Power** | AXP2101 PMIC, I2C — USB-C 5 V / Li-ion |
 | **IMU** | QMI8658 6-axis (accel + gyro), I2C |
 | **RTC** | PCF85063, I2C |

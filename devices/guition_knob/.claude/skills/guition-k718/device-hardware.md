@@ -16,10 +16,10 @@ Single ESP32-S3 with rich on-board peripherals — no secondary MCU (unlike the 
                 │  │ • Encoder (bidi switch)      │     │
                 │  │ • Audio I2S → PCM5100A DAC   │     │
                 │  │              → NS4150B amp   │     │
-                │  │ • Microphone (I2S in)        │     │
+                │  │ • Microphone (PDM in)        │     │
                 │  │ • SD (SDMMC 4-wire)          │     │
                 │  │ • RGB ring (13× WS2812 GRB)  │     │
-                │  │ • Touch (CST816 I2C, unused) │     │
+                │  │ • Touch (CST816 I2C)         │     │
                 │  │ • WiFi + BLE 5               │     │
                 │  └─────────────────────────────┘     │
                 └─────────────────────────────────────┘
@@ -93,7 +93,7 @@ Authoritative source: [`lib/guition_knob_hw/guition_pins.h`](../../../lib/guitio
 | DOUT | 42 | I2S data out → PCM5100A |
 | PA enable | 46 | HIGH = NS4150B amplifier ON. **Not** DAC mute (see audio chain below) |
 
-### Microphone I2S Input
+### Microphone PDM Input (on `I2S_NUM_0`, mandatory)
 
 | Signal | GPIO |
 |---|---|
@@ -220,5 +220,5 @@ Battery voltage is sensed on GPIO 6 (DAC pin reused as ADC input). The exact div
 - **Same display IC as the Waveshare Knob (ST77916), but entirely different pinout.** Don't reuse the Waveshare `knob_pins.h` or `knob_lcd_init.h` paths from a Guition project (init sequence is byte-identical but pins differ).
 - **Not a Guition K5 / JC3636K518 / JC3636W518.** These are sibling Guition models with different pinouts (the community has more material on the K518; references to "Guition Knob" online often mean K518, not our K718).
 - **GPIO 0 dual role** : BOOT strap + WS2812 data. WS2812 idle = LOW, so as long as `rgb_ring_init()` is called from `setup()` (post-boot), there is no conflict. Don't drive GPIO 0 from a pre-boot strap source.
-- **No haptics, no Waveshare USB switch** : projects ported from the Knob that rely on DRV2605 or on the CH445P USB orientation switch don't transfer 1:1.
+- **No Waveshare USB switch** : projects ported from the Knob that rely on the CH445P USB orientation switch don't transfer 1:1 (the DRV2605 haptics, on the other hand, are present — see Haptics above).
 - **TE pin exposed** : if a project needs tear-free updates, we already have GPIO 18 wired — the Waveshare Knob doesn't.
