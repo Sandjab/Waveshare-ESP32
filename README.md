@@ -9,6 +9,7 @@ Development repo for Waveshare ESP32-S3 devices.
 | <img src="devices/knob/docs/images/ESP32-S3-Knob-Touch-LCD-1.8.jpg" width="80"> | [Knob](devices/knob/) | [ESP32-S3-Knob-Touch-LCD-1.8](https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm) — Rotary knob with round IPS LCD 360x360 | ST77916 QSPI |
 | <img src="devices/amoled/docs/images/ESP32-S3-Touch-AMOLED-1.8.png" width="80"> | [AMOLED 1.8](devices/amoled/) | [ESP32-S3-Touch-AMOLED-1.8](https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm) — AMOLED touch watch 368x448 | SH8601 QSPI |
 | <img src="devices/amoled_175c/docs/images/ESP32-S3-Touch-AMOLED-1.75C.png" width="80"> | [AMOLED 1.75C](devices/amoled_175c/) | [ESP32-S3-Touch-AMOLED-1.75C](https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.75C) — Round AMOLED watch 466×466 (CST9217 touch, ES8311+ES7210, AXP2101, QMI8658) | CO5300 QSPI |
+| <img src="devices/amoled_206/docs/images/ESP32-S3-Touch-AMOLED-2.06.jpg" width="80"> | [AMOLED 2.06](devices/amoled_206/) | [ESP32-S3-Touch-AMOLED-2.06](https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm) — Rectangular AMOLED watch 410×502 (FT3168 touch, ES8311+ES7210, AXP2101, QMI8658, PCF85063, SD, 32 MB flash) | CO5300 QSPI |
 | <img src="devices/guition_knob/docs/images/JC3636K718.png" width="80"> | [Guition Knob](devices/guition_knob/) | Guition JC3636K718 — Rotary knob with round IPS LCD 360x360 + **13×WS2812 RGB ring** | ST77916 QSPI |
 
 ## Structure
@@ -20,6 +21,7 @@ Waveshare/
 │   ├── knob/                     # Waveshare Knob (ST77916)
 │   ├── amoled/                   # Waveshare AMOLED 1.8 (SH8601)
 │   ├── amoled_175c/              # Waveshare AMOLED 1.75C (CO5300, round)
+│   ├── amoled_206/               # Waveshare AMOLED 2.06 (CO5300, rectangular watch)
 │   └── guition_knob/             # Guition JC3636K718 (ST77916 + RGB ring)
 ├── build.ps1                     # Build script (Windows / PowerShell)
 ├── build.sh                      # Build script (macOS / Linux / bash)
